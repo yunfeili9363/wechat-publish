@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -8,10 +7,6 @@ import { readConfig } from './shared/config.ts';
 
 function resolvePublisherScript(): string {
   return path.join(path.dirname(fileURLToPath(import.meta.url)), 'wechat-article.ts');
-}
-
-function resolveExternalPublisherScript(): string {
-  return path.join(os.homedir(), '.agents', 'skills', 'baoyu-post-to-wechat', 'scripts', 'wechat-article.ts');
 }
 
 function ensureLocalDependencies(): void {
@@ -45,29 +40,6 @@ export function publishDraftInBrowser(draft: ArticleDraft): { ok: boolean; summa
   const config = readConfig();
   const theme = config?.default_theme ?? 'default';
   const markdownPath = writeDraftMarkdown(draft);
-  const externalScriptPath = resolveExternalPublisherScript();
-
-  if (fs.existsSync(externalScriptPath)) {
-    const externalCommand = ['bun', externalScriptPath, '--markdown', markdownPath, '--theme', theme, '--submit'];
-    const externalResult = spawnSync(externalCommand[0], externalCommand.slice(1), { encoding: 'utf-8' });
-    const externalOutput = `${externalResult.stdout ?? ''}${externalResult.stderr ?? ''}`;
-
-    if (externalResult.status === 0) {
-      return {
-        ok: true,
-        summary: '文章已经通过 baoyu-post-to-wechat 保存到公众号草稿箱。',
-        command: externalCommand,
-      };
-    }
-
-    if (/Please scan QR code|Not logged in/i.test(externalOutput)) {
-      return {
-        ok: false,
-        summary: '请在打开的公众号后台页面扫码登录，我会继续完成发稿。',
-        command: externalCommand,
-      };
-    }
-  }
 
   ensureLocalDependencies();
   const scriptPath = resolvePublisherScript();

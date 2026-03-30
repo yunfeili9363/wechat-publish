@@ -7,8 +7,8 @@
 - Invalid local image:
   Tell the user which image cannot be read and ask for a replacement.
 - URL fetch not working:
-  Check whether `baoyu-url-to-markdown` has finished dependency install and first-time setup.
+  Check whether `scripts/` has completed `bun install`, and whether the target page is accessible in Chrome.
 - AI image generation not working:
-  Check whether `baoyu-image-gen` has a configured provider and API key.
+  The current version does not enable automatic image generation by default.
 - Not enough material:
   Ask for 2 to 3 more sentences of background or outcome context.

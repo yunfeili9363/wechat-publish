@@ -9,13 +9,14 @@
 - URL 抓取后发草稿
 - 基础风格分析
 - 基础去 AI 味处理
+- 仓库内置 URL 抓取与浏览器发稿
 
 ## 当前默认行为
 
 - 默认发布方式：`browser`
 - 默认策略：直接入草稿
 - 当素材太碎时：先停在提纲预览
-- 当前不会强制自动补图
+- 当前不会自动补图
 
 ## 首次配置
 
@@ -80,22 +81,20 @@ bun skills/wechat-publish/scripts/run.ts \
   /path/to/article.md
 ```
 
-## URL 与图片增强能力
+## URL 与图片能力
 
 ### URL 抓取
 
-`wechat-publish` 会调用 `baoyu-url-to-markdown`。
+`wechat-publish` 已经内置 URL 抓取脚本。
 
-如果第一次使用 URL 抓取，需要先确保它的依赖和配置可用。
+第一次使用前，只需要确保 `scripts/` 目录已经执行过 `bun install`。
 
 ### 自动补图
 
-当前代码已经接入 `baoyu-image-gen`，但只有在你配置好图片生成 provider 和 API key 后才会真正可用。
-
-如果未配置，主链路仍然可以继续发稿，只是不会自动补图。
+当前版本暂不默认启用自动补图。
 
 ## 当前建议
 
 - 想稳定发稿：优先使用本地文章 + 本地图片
 - 想测 URL 链路：直接给公众号链接
-- 想测 AI 补图：先补 `baoyu-image-gen` 配置
+- 想用自动补图：建议等后续单独开放 provider 配置

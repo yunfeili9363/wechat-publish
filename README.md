@@ -117,11 +117,14 @@ bun scripts/run.ts \
 - 可用的微信公众号后台浏览器登录态
 - 如果系统提示，需要允许本地浏览器自动化权限
 
-如果你要启用增强能力，还需要：
+当前仓库已内置：
 
-- `baoyu-url-to-markdown`：用于 URL 抓取
-- `baoyu-image-gen`：用于自动补图
-- `baoyu-post-to-wechat`：用于外部发布链路
+- URL 抓取脚本
+- 浏览器发公众号草稿脚本
+
+暂未启用：
+
+- 自动补图
 
 ### 推荐使用方式
 
@@ -146,7 +149,8 @@ bun scripts/run.ts \
 ### 备注
 
 - 默认发布方式是浏览器发稿，不是公众号 API。
-- URL 抓取和自动补图依赖外部 skill 的安装与配置。
+- URL 抓取和浏览器发布都已经内置在本仓库中。
+- 自动补图功能暂未默认启用。
 - 当前仓库聚焦于“草稿生成”和“草稿发布”，不是一键正式群发。
 
 ## English
@@ -262,11 +266,14 @@ bun scripts/run.ts \
 - A working WeChat Official Account browser login session
 - Local browser automation permissions if your system asks for them
 
-If you want the optional enhancement features:
+Built into this repository:
 
-- `baoyu-url-to-markdown` available for URL capture
-- `baoyu-image-gen` configured if you want automatic image generation
-- `baoyu-post-to-wechat` available if you want to use the external publisher path
+- URL fetching
+- Browser-based WeChat draft publishing
+
+Not enabled yet:
+
+- Automatic image generation
 
 ### Recommended Workflow
 
@@ -291,5 +298,6 @@ For the most stable experience:
 ### Notes
 
 - The default publishing path is browser-based, not the WeChat API path.
-- URL and image-generation integrations depend on external skills being available and configured.
+- URL fetching and browser publishing are bundled inside this repository.
+- Automatic image generation is intentionally not enabled in the current version.
 - This repository is focused on draft generation and draft publishing, not one-click final public publishing.

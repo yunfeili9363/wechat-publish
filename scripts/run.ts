@@ -7,7 +7,6 @@ import { composeArticle } from './compose-article.ts';
 import { deAiFilter } from './deai-filter.ts';
 import { detectInput } from './detect-input.ts';
 import { fetchUrlMaterial } from './fetch-url.ts';
-import { generateCoverImage } from './generate-image.ts';
 import { runPreflightCheck } from './preflight-check.ts';
 import { publishDraftInBrowser } from './publish-browser.ts';
 import { renderPreview } from './render-preview.ts';
@@ -148,37 +147,6 @@ async function main(): Promise<void> {
   });
   draft.summary = deAiFilter(draft.summary);
   draft.bodyMarkdown = deAiFilter(draft.bodyMarkdown);
-  if (detected.assets.every((asset) => asset.kind !== 'image')) {
-    try {
-      const generated = generateCoverImage(draft.title, draft.summary);
-      detected.assets.push({
-        kind: 'image',
-        path: generated.imagePath,
-        caption: 'AI 自动补图',
-      });
-      draft.coverImage = generated.imagePath;
-      if (draft.sections.length > 0) {
-        draft.sections[0]!.media.unshift({
-          kind: 'image',
-          path: generated.imagePath,
-          caption: 'AI 自动补图',
-        });
-      }
-      draft.bodyMarkdown = `# ${draft.title}\n\n${draft.summary}\n\n![](${generated.imagePath})\n\n${draft.sections.map((section) => {
-        const parts: string[] = [];
-        if (section.heading) parts.push(`## ${section.heading}`);
-        parts.push(...section.paragraphs);
-        for (const media of section.media) {
-          if (media.kind === 'image') parts.push(`![](${media.path})`);
-          else parts.push(`[视频素材：${media.path}]`);
-          if (media.caption) parts.push(media.caption);
-        }
-        return parts.join('\n\n');
-      }).join('\n\n')}`;
-    } catch (error) {
-      console.warn(error instanceof Error ? error.message : String(error));
-    }
-  }
 
   console.log(renderPreview(draft, true));
   if (styleProfiles[selectedStyle]) {

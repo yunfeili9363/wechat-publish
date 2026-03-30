@@ -1,11 +1,17 @@
 {
-  "name": "baoyu-post-to-wechat-scripts",
+  "name": "wechat-publish-scripts",
   "private": true,
   "type": "module",
   "dependencies": {
+    "@mozilla/readability": "^0.6.0",
     "@jsquash/webp": "^1.5.0",
     "baoyu-chrome-cdp": "file:./vendor/baoyu-chrome-cdp",
     "baoyu-md": "file:./vendor/baoyu-md",
-    "jimp": "^1.6.0"
+    "defuddle": "^0.12.0",
+    "jimp": "^1.6.0",
+    "jsdom": "^24.1.3",
+    "linkedom": "^0.18.12",
+    "turndown": "^7.2.2",
+    "turndown-plugin-gfm": "^1.0.2"
   }
 }

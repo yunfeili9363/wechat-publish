@@ -12,7 +12,8 @@ Use this skill when the user gives article materials and wants a beginner-friend
 3. route between direct full-article generation and outline-first generation
 4. compose a WeChat-ready draft
 5. reduce AI-sounding phrasing
-6. publish to the WeChat draft box through the browser flow
+6. fetch URL material with the bundled URL capture flow when needed
+7. publish to the WeChat draft box through the bundled browser flow
 
 Primary entrypoint:
 
@@ -45,8 +46,9 @@ Primary entrypoint:
 - Do not expose API/CDP/whitelist terminology to the user.
 - Translate technical failures into one clear next step.
 - Video uses a lightweight extraction placeholder in v2 unless a sidecar transcript exists.
-- URL is accepted as reference input.
+- URL is accepted as reference input and fetched by the bundled `scripts/url-to-markdown/` flow.
 - Style imitation is optional. If no style is configured, use the general profile.
+- Automatic image generation is intentionally not enabled in the current version.
 
 ## Scripts
 
@@ -72,6 +74,8 @@ Primary entrypoint:
   Produces a compact outline preview for router fallback.
 - `scripts/preflight-check.ts`
   Runs the browser publishing environment check.
+- `scripts/fetch-url.ts`
+  Fetches URL materials through the bundled `scripts/url-to-markdown/` capture pipeline.
 - `scripts/publish-browser.ts`
   Saves the generated article into the WeChat draft box through the standalone browser publisher inside this skill.
 
